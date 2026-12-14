@@ -1,0 +1,21 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: expensetrack
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: expensetrack
+  template:
+    metadata:
+      labels:
+        app: expensetrack
+    spec:
+      containers:
+        - name: expensetrack
+          image: expensetrack:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
