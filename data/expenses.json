@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "title": "Food",
+    "amount": 250,
+    "category": "Personal",
+    "date": "2026-12-13T06:51:39.398Z",
+    "notes": "Weekly groceries and dining",
+    "paymentMethod": "Card",
+    "createdAt": "2026-12-14T06:51:39.406Z",
+    "updatedAt": "2026-12-14T06:51:39.406Z"
+  },
+  {
+    "id": 2,
+    "title": "Travel",
+    "amount": 150,
+    "category": "Transport",
+    "date": "2026-12-12T06:51:39.398Z",
+    "notes": "Metro pass and cab rides",
+    "paymentMethod": "UPI",
+    "createdAt": "2026-12-14T06:51:39.406Z",
+    "updatedAt": "2026-12-14T06:51:39.406Z"
+  },
+  {
+    "id": 3,
+    "title": "Cloud Server Hosting",
+    "amount": 420,
+    "category": "Software",
+    "date": "2026-12-10T06:51:39.398Z",
+    "notes": "Container registry and cluster nodes",
+    "paymentMethod": "Card",
+    "createdAt": "2026-12-14T06:51:39.406Z",
+    "updatedAt": "2026-12-14T06:51:39.406Z"
+  },
+  {
+    "id": 4,
+    "title": "Electricity & Fiber Internet",
+    "amount": 185,
+    "category": "Utilities",
+    "date": "2026-12-07T06:51:39.398Z",
+    "notes": "Monthly home office utilities",
+    "paymentMethod": "Bank Transfer",
+    "createdAt": "2026-12-14T06:51:39.406Z",
+    "updatedAt": "2026-12-14T06:51:39.406Z"
+  },
+  {
+    "id": 5,
+    "title": "Specialty Coffee & Snacks",
+    "amount": 64,
+    "category": "Food & Dining",
+    "date": "2026-12-04T06:51:39.398Z",
+    "notes": "Morning cafe sessions",
+    "paymentMethod": "UPI",
+    "createdAt": "2026-12-14T06:51:39.406Z",
+    "updatedAt": "2026-12-14T06:51:39.406Z"
+  },
+  {
+    "id": 6,
+    "title": "Apartment Maintenance",
+    "amount": 680,
+    "category": "Housing",
+    "date": "2026-11-14T11:30:00.000Z",
+    "notes": "Monthly housing society dues",
+    "paymentMethod": "Bank Transfer",
+    "createdAt": "2026-12-14T06:51:39.406Z",
+    "updatedAt": "2026-12-14T06:51:39.406Z"
+  },
+  {
+    "id": 7,
+    "title": "Flight Booking",
+    "amount": 540,
+    "category": "Transport",
+    "date": "2026-10-18T11:30:00.000Z",
+    "notes": "Conference travel ticket",
+    "paymentMethod": "Card",
+    "createdAt": "2026-12-14T06:51:39.407Z",
+    "updatedAt": "2026-12-14T06:51:39.407Z"
+  },
+  {
+    "id": 8,
+    "title": "DevOps Books & Lab Credits",
+    "amount": 310,
+    "category": "Personal",
+    "date": "2026-09-09T11:30:00.000Z",
+    "notes": "Kubernetes & Terraform study materials",
+    "paymentMethod": "Card",
+    "createdAt": "2026-12-14T06:51:39.407Z",
+    "updatedAt": "2026-12-14T06:51:39.407Z"
+  }
+]

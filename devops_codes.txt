@@ -1,0 +1,146 @@
+================================================================================
+EXPENSETRACK - DEVOPS & CONFIGURATION CODES
+================================================================================
+
+--------------------------------------------------------------------------------
+1. DOCKERFILE (Dockerfile)
+--------------------------------------------------------------------------------
+FROM node:20
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["node", "app.js"]
+
+
+--------------------------------------------------------------------------------
+2. JENKINS PIPELINE (Jenkinsfile)
+--------------------------------------------------------------------------------
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Git Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/AmoghaShivaram/ExpenseTrack.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'npm install'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t expensetrack .'
+            }
+        }
+
+        stage('Verify Docker Image') {
+            steps {
+                bat 'docker images expensetrack'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'ExpenseTrack CI Pipeline Successful!'
+        }
+
+        failure {
+            echo 'ExpenseTrack CI Pipeline Failed!'
+        }
+    }
+}
+
+
+--------------------------------------------------------------------------------
+3. TERRAFORM (terraform/main.tf)
+--------------------------------------------------------------------------------
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 3.0"
+    }
+  }
+}
+
+provider "docker" {}
+
+resource "docker_image" "expensetrack" {
+  name         = "expensetrack:latest"
+  keep_locally = true
+}
+
+resource "docker_container" "expensetrack" {
+  name  = "expensetrack-terraform"
+  image = docker_image.expensetrack.image_id
+
+  ports {
+    internal = 3000
+    external = 3001
+  }
+}
+
+
+--------------------------------------------------------------------------------
+4. KUBERNETES DEPLOYMENT (deployment.yaml)
+--------------------------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: expensetrack
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: expensetrack
+  template:
+    metadata:
+      labels:
+        app: expensetrack
+    spec:
+      containers:
+        - name: expensetrack
+          image: expensetrack:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+
+
+--------------------------------------------------------------------------------
+5. KUBERNETES SERVICE (service.yaml)
+--------------------------------------------------------------------------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: expensetrack-service
+spec:
+  type: NodePort
+  selector:
+    app: expensetrack
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30080
+
+
+--------------------------------------------------------------------------------
+6. GITHUB REPOSITORY REFERENCE
+--------------------------------------------------------------------------------
+Repository URL: https://github.com/AmoghaShivaram/ExpenseTrack.git
+Branch: main
+(Note: No .github/workflows directory exists in this repository.)
